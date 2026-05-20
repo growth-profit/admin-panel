@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profit Power Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --primary-hover: #2980b9;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --light-color: #ffffff;
+            --dark-color: #2c3e50;
+            --body-bg: #f4f7fa;
+            --text-color: #555;
+            --border-color: #e8eef3;
+            --table-hover: #f7f9fc;
+            --table-header-bg: #f9fafb;
+            --input-bg: #fff;
+            --card-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            --login-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --modal-bg: rgba(0,0,0,0.7);
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #5dade2;
+            --primary-hover: #3498db;
+            --success-color: #58d68d;
+            --danger-color: #ec7063;
+            --warning-color: #f5b041;
+            --light-color: #1a1d23;
+            --dark-color: #ecf0f1;
+            --body-bg: #12151a;
+            --text-color: #b0b8c4;
+            --border-color: #2a2e36;
+            --table-hover: #1e2229;
+            --table-header-bg: #1e2229;
+            --input-bg: #22262e;
+            --card-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            --login-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            --modal-bg: rgba(0,0,0,0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--body-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.35s, color 0.35s;
+        }
+
+        .hidden { display: none !important; }
+
+        /* --- Login Section --- */
+        #login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            background: var(--light-color);
+            border-radius: 12px;
+            box-shadow: var(--login-shadow);
+            margin: 20px;
+            transition: background-color 0.35s, box-shadow 0.35s;
+        }
+
+        .login-box h1 {
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+            transition: color 0.35s;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            background: var(--input-bg);
+            color: var(--text-color);
+            transition: border-color 0.3s, background-color 0.35s, color 0.35s;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .login-box button:hover { background-color: var(--primary-hover); }
+
+        /* --- Admin Dashboard --- */
+        .admin-header {
+            background: var(--dark-color);
+            color: var(--light-color);
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            transition: background-color 0.35s, color 0.35s;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--light-color);
+        }
+
+        /* Dark Mode Toggle */
+        .dark-toggle {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: 2px solid rgba(255,255,255,0.25);
+            color: var(--light-color);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s, background-color 0.3s, transform 0.3s;
+        }
+
+        .dark-toggle:hover {
+            border-color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .admin-nav {
+            background: var(--light-color);
+            padding: 10px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            transition: background-color 0.35s, border-color 0.35s;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            color: var(--text-color);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-btn:hover { background-color: var(--table-hover); }
+
+        .nav-btn.active {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+
+        .main-content { padding: 20px; }
+
+        .content-card {
+            background: var(--light-color);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 25px;
+            transition: background-color 0.35s, box-shadow 0.35s;
+        }
+
+        .content-card h2 {
+            margin-top: 0;
+            color: var(--dark-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            transition: color 0.35s, border-color 0.35s;
+        }
+
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+            transition: border-color 0.35s;
+        }
+
+        thead th {
+            background-color: var(--table-header-bg);
+            font-weight: 600;
+            color: var(--dark-color);
+            transition: background-color 0.35s, color 0.35s;
+        }
+
+        tbody tr:hover { background-color: var(--table-hover); }
+
+        .status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
+            color: #fff;
+        }
+        .status-processing { background-color: var(--warning-color); }
+        .status-approved { background-color: var(--success-color); }
+        .status-rejected { background-color: var(--danger-color); }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-right: 5px;
+            font-size: 12px;
+            transition: opacity 0.3s, transform 0.2s;
+        }
+        .action-btn:hover { opacity: 0.85; transform: scale(1.05); }
+        .approve-btn { background-color: var(--success-color); }
+        .reject-btn { background-color: var(--danger-color); }
+        .view-btn {
+            background-color: var(--primary-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* --- Screenshot Modal --- */
+        .screenshot-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--modal-bg);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .screenshot-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .screenshot-modal-content {
+            background: var(--light-color);
+            border-radius: 16px;
+            padding: 20px;
+            max-width: 600px;
+            width: 92%;
+            max-height: 90vh;
+            position: relative;
+            transform: scale(0.85);
+            transition: transform 0.35s, background-color 0.35s;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .screenshot-modal.active .screenshot-modal-content {
+            transform: scale(1);
+        }
+
+        .screenshot-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .screenshot-modal-header h3 {
+            color: var(--dark-color);
+            font-size: 18px;
+            margin: 0;
+            transition: color 0.35s;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--text-color);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--table-hover);
+            color: var(--danger-color);
+        }
+
+        .screenshot-modal-body {
+            text-align: center;
+        }
+
+        .screenshot-modal-body img {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            background: #000;
+        }
+
+        .screenshot-modal-info {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .screenshot-modal-info div {
+            text-align: center;
+        }
+
+        .screenshot-modal-info .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        .screenshot-modal-info .value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark-color);
+            transition: color 0.35s;
+        }
+
+        .no-screenshot-text {
+            color: var(--danger-color);
+            font-weight: 500;
+            padding: 30px 0;
+            font-size: 15px;
+        }
+
+        .no-screenshot-text i {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
+            opacity: 0.6;
+        }
+
+        /* --- Empty State --- */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-color);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            opacity: 0.3;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* --- Notification Toast --- */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            padding: 14px 28px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 500;
+            z-index: 99999;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { background: var(--success-color); }
+        .toast.danger { background: var(--danger-color); }
+        .toast.warning { background: var(--warning-color); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .login-box { padding: 30px; }
+            .admin-header { padding: 15px; gap: 10px; }
+            .admin-header h1 { font-size: 18px; }
+            .dark-toggle { right: 10px; width: 38px; height: 38px; font-size: 19px; }
+            .admin-nav { padding: 10px; gap: 5px; }
+            .nav-btn { padding: 8px 12px; font-size: 14px; }
+            .main-content { padding: 15px; }
+            .content-card { padding: 15px; }
+            .content-card h2 { font-size: 18px; }
+            th, td { padding: 10px; }
+            .screenshot-modal-content { width: 96%; padding: 15px; }
+            .screenshot-modal-info { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Screenshot Modal -->
+    <div id="screenshot-modal" class="screenshot-modal" onclick="closeScreenshotModal(event)">
+        <div class="screenshot-modal-content" onclick="event.stopPropagation()">
+            <div class="screenshot-modal-header">
+                <h3><i class='bx bx-image'></i> Payment Screenshot</h3>
+                <button class="modal-close-btn" onclick="closeScreenshotModal()"><i class='bx bx-x'></i></button>
+            </div>
+            <div class="screenshot-modal-body" id="screenshot-modal-body">
+                <!-- Image ya no-screenshot text yahan aayega -->
+            </div>
+            <div class="screenshot-modal-info" id="screenshot-modal-info">
+                <!-- Amount, Method, Date info -->
+            </div>
+        </div>
+    </div>
+
+    <div id="login-container">
+        <div class="login-box">
+            <h1><i class='bx bx-shield-quarter' style="color:var(--primary-color);margin-right:8px;"></i>Profit Power Admin</h1>
+            <input type="email" id="admin-email" placeholder="Admin Email" value="admin@gmail.com">
+            <input type="password" id="admin-password" placeholder="Admin Password">
+            <button onclick="adminLogin()"><i class='bx bx-log-in' style="margin-right:6px;"></i>Login</button>
+        </div>
+    </div>
+
+    <div id="admin-dashboard" class="hidden">
+        <header class="admin-header">
+            <h1><i class='bx bx-shield-quarter' style="margin-right:8px;"></i>Profit Power Dashboard</h1>
+            <button class="dark-toggle" id="dark-toggle" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+                <i class='bx bx-moon' id="dark-icon"></i>
+            </button>
+        </header>
+
+        <nav class="admin-nav">
+            <button class="nav-btn active" onclick="showAdminSection('users', this)"><i class='bx bx-users'></i> Users</button>
+            <button class="nav-btn" onclick="showAdminSection('deposits', this)"><i class='bx bx-wallet'></i> Deposits</button>
+            <button class="nav-btn" onclick="showAdminSection('withdrawals', this)"><i class='bx bx-send'></i> Withdrawals</button>
+        </nav>
+
+        <main class="main-content">
+            <!-- Users Section -->
+            <div id="users-section" class="content-card">
+                <h2><i class='bx bx-users' style="margin-right:8px;"></i>Registered Users</h2>
+                <div class="table-wrapper">
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>Sign Up Date</th>
+                                <th>Email</th>
+                                <th>Phone Number</th>
+                                <th>Balance (Rs.)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Deposit Requests Section -->
+            <div id="deposits-section" class="content-card hidden">
+                <h2><i class='bx bx-wallet' style="margin-right:8px;"></i>Pending Deposit Requests (Newest First)</h2>
+                <div class="table-wrapper">
+                    <table id="deposits-table">
+                        <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>TID</th><th>Screenshot</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Withdrawal Requests Section -->
+            <div id="withdrawals-section" class="content-card hidden">
+                <h2><i class='bx bx-send' style="margin-right:8px;"></i>Pending Withdrawal Requests (Newest First)</h2>
+                <div class="table-wrapper">
+                    <table id="withdrawals-table">
+                        <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Account No.</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-database.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBapeJ4v7gy6ja3iHMnr6xbIBVcmqV3nT8",
+            authDomain: "watbuy-ffd8a.firebaseapp.com",
+            projectId: "watbuy-ffd8a",
+            storageBucket: "watbuy-ffd8a.firebasestorage.app",
+            messagingSenderId: "180313348083",
+            appId: "1:180313348083:web:df60f9130d3bd9ecb12486"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        // --- Dark Mode ---
+        function initDarkMode() {
+            const saved = localStorage.getItem('admin-dark-mode');
+            if (saved === 'true') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('dark-icon').className = 'bx bx-sun';
+            }
+        }
+        initDarkMode();
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const icon = document.getElementById('dark-icon');
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                icon.className = 'bx bx-moon';
+                localStorage.setItem('admin-dark-mode', 'false');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                icon.className = 'bx bx-sun';
+                localStorage.setItem('admin-dark-mode', 'true');
+            }
+        }
+
+        // --- Toast Notification ---
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.className = 'toast ' + type;
+            toast.innerHTML = `<i class='bx ${type === 'success' ? 'bx-check-circle' : type === 'danger' ? 'bx-error-circle' : 'bx-info-circle'}'></i> ${message}`;
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        // --- Screenshot Modal ---
+        function openScreenshotModal(screenshotData, amount, method, date, tid) {
+            const body = document.getElementById('screenshot-modal-body');
+            const info = document.getElementById('screenshot-modal-info');
+
+            if (screenshotData && screenshotData.startsWith('data:image')) {
+                body.innerHTML = `<img src="${screenshotData}" alt="Payment Screenshot">`;
+            } else {
+                body.innerHTML = `<div class="no-screenshot-text"><i class='bx bx-image-off'></i>No screenshot uploaded by the user</div>`;
+            }
+
+            info.innerHTML = `
+                <div><div class="label">Amount</div><div class="value">Rs. ${amount}</div></div>
+                <div><div class="label">Method</div><div class="value">${method}</div></div>
+                <div><div class="label">TID</div><div class="value">${tid}</div></div>
+                <div><div class="label">Date</div><div class="value">${date}</div></div>
+            `;
+
+            document.getElementById('screenshot-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeScreenshotModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('screenshot-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeScreenshotModal();
+        });
+
+        // --- Admin Login ---
+        function adminLogin() {
+            const ADMIN_EMAIL = "admin@gmail.com";
+            const ADMIN_PASSWORD = "admin123";
+            const inputEmail = document.getElementById('admin-email').value;
+            const inputPassword = document.getElementById('admin-password').value;
+
+            if (inputEmail === ADMIN_EMAIL && inputPassword === ADMIN_PASSWORD) {
+                document.getElementById('login-container').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                loadAllData();
+            } else {
+                showToast("Ghalat Email ya Password!", "danger");
+            }
+        }
+
+        function showAdminSection(sectionName, navElement) {
+            document.querySelectorAll('.content-card').forEach(s => s.classList.add('hidden'));
+            document.getElementById(sectionName + '-section').classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            navElement.classList.add('active');
+        }
+
+        function loadAllData() {
+            loadUsers();
+            loadDeposits();
+            loadWithdrawals();
+        }
+
+        // --- Users Loading ---
+        function loadUsers() {
+            const tableBody = document.querySelector("#users-table tbody");
+            db.ref('users').on('value', snapshot => {
+                tableBody.innerHTML = '';
+                const usersData = [];
+                snapshot.forEach(child => {
+                    usersData.push({ key: child.key, val: child.val() });
+                });
+                usersData.sort((a, b) => {
+                    const dateA = a.val.signupDate ? new Date(a.val.signupDate) : new Date(0);
+                    const dateB = b.val.signupDate ? new Date(b.val.signupDate) : new Date(0);
+                    return dateB - dateA;
+                });
+                if (usersData.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><i class="bx bx-user-x"></i>No users found</div></td></tr>';
+                    return;
+                }
+                usersData.forEach(userObj => {
+                    const user = userObj.val;
+                    const signupDate = user.signupDate ? new Date(user.signupDate).toLocaleDateString('en-GB') : 'N/A';
+                    tableBody.innerHTML += `<tr>
+                        <td>${signupDate}</td>
+                        <td>${user.email}</td>
+                        <td>${user.number}</td>
+                        <td><strong>Rs. ${parseFloat(user.balance || 0).toFixed(2)}</strong></td>
+                    </tr>`;
+                });
+            });
+        }
+
+        // --- Deposits Loading (with Screenshot) ---
+        function loadDeposits() {
+            const tableBody = document.querySelector("#deposits-table tbody");
+            db.ref('deposits').orderByChild('status').equalTo('processing').on('value', snapshot => {
+                tableBody.innerHTML = '';
+                const requests = [];
+                snapshot.forEach(child => {
+                    requests.push({ key: child.key, val: child.val() });
+                });
+                requests.sort((a, b) => new Date(b.val.date) - new Date(a.val.date));
+                if (requests.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="bx bx-check-shield"></i>No pending deposit requests</div></td></tr>';
+                    return;
+                }
+                requests.forEach(reqObj => {
+                    const key = reqObj.key;
+                    const req = reqObj.val;
+                    const date = new Date(req.date).toLocaleString('en-GB');
+                    const hasScreenshot = req.screenshot ? true : false;
+                    const screenshotEscaped = hasScreenshot ? req.screenshot.replace(/'/g, "\\'") : '';
+
+                    tableBody.innerHTML += `<tr>
+                        <td>${date}</td>
+                        <td><strong>Rs. ${req.amount}</strong></td>
+                        <td>${req.method}</td>
+                        <td>${req.tid}</td>
+                        <td>
+                            <button class="action-btn view-btn" onclick="openScreenshotModal('${screenshotEscaped}', ${req.amount}, '${req.method}', '${date}', '${req.tid}')">
+                                <i class='bx ${hasScreenshot ? 'bx-show' : 'bx-image-off'}'></i> ${hasScreenshot ? 'View' : 'None'}
+                            </button>
+                        </td>
+                        <td><span class="status status-${req.status}">${req.status}</span></td>
+                        <td>
+                            <button class="action-btn approve-btn" onclick="approveDeposit('${key}', '${req.userId}', ${req.amount})"><i class='bx bx-check'></i> Approve</button>
+                            <button class="action-btn reject-btn" onclick="updateStatus('deposits', '${key}', 'rejected')"><i class='bx bx-x'></i> Reject</button>
+                        </td>
+                    </tr>`;
+                });
+            });
+        }
+
+        // --- Withdrawals Loading ---
+        function loadWithdrawals() {
+            const tableBody = document.querySelector("#withdrawals-table tbody");
+            db.ref('withdrawals').orderByChild('status').equalTo('processing').on('value', snapshot => {
+                tableBody.innerHTML = '';
+                const requests = [];
+                snapshot.forEach(child => {
+                    requests.push({ key: child.key, val: child.val() });
+                });
+                requests.sort((a, b) => new Date(b.val.date) - new Date(a.val.date));
+                if (requests.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="bx bx-check-shield"></i>No pending withdrawal requests</div></td></tr>';
+                    return;
+                }
+                requests.forEach(reqObj => {
+                    const key = reqObj.key;
+                    const req = reqObj.val;
+                    const date = new Date(req.date).toLocaleString('en-GB');
+                    tableBody.innerHTML += `<tr>
+                        <td>${date}</td>
+                        <td><strong>Rs. ${req.amount}</strong></td>
+                        <td>${req.method}</td>
+                        <td>${req.account}</td>
+                        <td><span class="status status-${req.status}">${req.status}</span></td>
+                        <td>
+                            <button class="action-btn approve-btn" onclick="updateStatus('withdrawals', '${key}', 'approved')"><i class='bx bx-check'></i> Approve</button>
+                            <button class="action-btn reject-btn" onclick="rejectWithdrawal('${key}', '${req.userId}', ${req.amount})"><i class='bx bx-x'></i> Reject</button>
+                        </td>
+                    </tr>`;
+                });
+            });
+        }
+
+        // --- Helper Functions ---
+        function updateStatus(type, key, newStatus) {
+            db.ref(`${type}/${key}`).update({ status: newStatus })
+              .then(() => showToast(`${type.charAt(0).toUpperCase() + type.slice(1, -1)} request has been ${newStatus}.`, newStatus === 'rejected' ? 'danger' : 'success'))
+              .catch(err => showToast("Error: " + err.message, "danger"));
+        }
+
+        function approveDeposit(depositKey, userId, amount) {
+            const userBalanceRef = db.ref(`users/${userId}/balance`);
+            userBalanceRef.once('value').then(snap => {
+                const currentBalance = snap.val() || 0;
+                const newBalance = currentBalance + amount;
+                let updates = {};
+                updates[`/users/${userId}/balance`] = newBalance;
+                updates[`/deposits/${depositKey}/status`] = 'approved';
+                return db.ref().update(updates);
+            })
+            .then(() => showToast("Deposit approved and balance updated successfully.", "success"))
+            .catch(err => showToast("Error approving deposit: " + err.message, "danger"));
+        }
+
+        function rejectWithdrawal(withdrawalKey, userId, amount) {
+            const userBalanceRef = db.ref(`users/${userId}/balance`);
+            userBalanceRef.once('value').then(snap => {
+                const currentBalance = snap.val() || 0;
+                const newBalance = currentBalance + amount;
+                let updates = {};
+                updates[`/users/${userId}/balance`] = newBalance;
+                updates[`/withdrawals/${withdrawalKey}/status`] = 'rejected';
+                return db.ref().update(updates);
+            })
+            .then(() => showToast("Withdrawal rejected and balance returned to user.", "warning"))
+            .catch(err => showToast("Error rejecting withdrawal: " + err.message, "danger"));
+        }
+    </script>
+</body>
+</html>
